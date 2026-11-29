@@ -1,5 +1,7 @@
 # OnFinApp
 
+[![CI](https://github.com/NJThapa/OnFinApp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NJThapa/OnFinApp/actions/workflows/ci.yml)
+
 A cross-platform finance app: one React Native UI and two interchangeable API implementations
 (Java Spring Boot and ASP.NET Core) against one shared contract and one shared PostgreSQL database.
 See [SPEC.md](SPEC.md) for the full specification.
@@ -172,6 +174,25 @@ docker run --rm -v "$PWD/app/api":/work -v onfinapp-m2:/root/.m2 -w /work/java \
 The mock price provider's tests assert the same numbers in both suites, computed from
 `app/api/shared/mock/README.md`. The mock LLM's tests in both suites compare against the same files in
 `app/api/shared/llm/mock-examples/`, which is why the Java command mounts `app/api` rather than `app/api/java`.
+
+## CI
+
+Every push to `main` and every pull request runs [the CI workflow](.github/workflows/ci.yml) on GitHub Actions.
+It has three jobs, so one failure does not hide another: the Java API's unit tests, the .NET API's unit tests,
+and the app's typecheck and lint. The contract tests and the app's component tests are not in CI yet.
+
+To run the same checks locally, use the unit test commands above (or `mvn -B test` in `app/api/java` with a
+local JDK 21), and for the app:
+
+```bash
+cd app/ui/react-native
+npm ci
+npm run typecheck
+npm run lint
+```
+
+Lint reports 9 warnings in existing code and passes. Three rules are set to warn in `eslint.config.js` until
+that code is changed ([issue 13](https://github.com/NJThapa/OnFinApp/issues/13)).
 
 ## Contract tests
 

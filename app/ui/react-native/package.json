@@ -24,6 +24,8 @@
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~58.0.4",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -32,7 +34,8 @@
     "android": "adb reverse tcp:8080 tcp:8080 && adb reverse tcp:8081 tcp:8081 && adb reverse tcp:8082 tcp:8082 && expo start --android --localhost --port 8090",
     "web": "expo start --web --port 8090",
     "gen:api": "npx --yes openapi-typescript@7 ../../api/contract/openapi.yaml -o src/api/schema.d.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "expo lint"
   },
   "private": true
 }
